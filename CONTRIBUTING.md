@@ -11,6 +11,21 @@ This is **not** the actively developed template. That's [StuxCloud/instancepage]
 
 New features, redesigns, or styling changes belong in the live `instancepage` repository instead.
 
+## Checking in Safari's engine (WebKit)
+
+Safari's engine, WebKit, can be checked on Windows through WSL: its Ubuntu (`wsl -d Ubuntu`) has PHP and
+GNOME Web (`epiphany`), a Safari-like browser on the same engine. In Ubuntu, from this repo under `/mnt/<drive>/...`:
+
+```bash
+./dev-server.sh 8001 &        # another port than the Windows copy, so both can run
+epiphany http://127.0.0.1:8001/
+```
+
+Ubuntu's PHP is newer than the 7.4 the Stux projects use, so the server warns about it; that's fine for
+checking the pages. The window opens on the Windows desktop. It draws in software, so it is slower than a real browser. Close it
+when you're done and stop the server (`kill %1`). It doesn't replace a real iPhone or Mac: check those for
+touch and for anything that looks off.
+
 ## Branches and going live
 
 - **`main` is what's live.** Nothing is pushed to it directly: it only changes when a pull request from `staging` is merged. Merging into `main` deploys the site to GitHub Pages.
